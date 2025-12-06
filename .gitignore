@@ -1,0 +1,4 @@
+.idea/
+model/
+
+src/finetune/lora_model/

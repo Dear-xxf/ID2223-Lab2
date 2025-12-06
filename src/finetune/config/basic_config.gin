@@ -1,0 +1,18 @@
+Finetune:
+    max_seq_length=2048
+    dtype=None
+    load_in_4bit=True
+    r=16
+    lora_alpha=16
+    lora_dropout=0.0
+    bias="none"
+    per_device_train_batch_size=2
+    gradient_accumulation_steps=4
+    num_train_epochs=1
+    learning_rate=2e-4
+    optim="adamw_8bit"
+    weight_decay=0.01
+    lr_scheduler_type="linear"
+    save_dir="./lora_model/basic-finetuned"
+    output_dir="./outputs/basic-finetuned"
+    hf_repo_version="basic-finetuned"

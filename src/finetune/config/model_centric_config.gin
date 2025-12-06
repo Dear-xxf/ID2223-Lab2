@@ -1,0 +1,18 @@
+Finetune:
+    max_seq_length=2048
+    dtype=None
+    load_in_4bit=True
+    r=32
+    lora_alpha=32
+    lora_dropout=0.1
+    bias="none"
+    per_device_train_batch_size=2
+    gradient_accumulation_steps=4
+    num_train_epochs=1
+    learning_rate=3e-4
+    optim="adamw_torch"
+    weight_decay=0.01
+    lr_scheduler_type="cosine"
+    save_dir="./lora_model/model-centric-finetuned"
+    output_dir="./outputs/model-centric-finetuned"
+    hf_repo_version="model-centric-finetuned"
