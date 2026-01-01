@@ -1,6 +1,16 @@
-## Project Overview
+# Intelligent Medical Assistant
 
-The project aims to build an intelligent dialogue system by customizing and fine-tuning the **Llama-3** series models. During the fine-tuning process, we primarily used the **unsloth** library to train the model.
+LLM-based medical question-answering system
+
+## Objective
+
+This project focuses on developing an Intelligent Medical Assistant by fine-tuning the Llama-3 series models for specialized clinical dialogues.
+
+Utilizing the Unsloth framework, we implemented a memory-efficient training pipeline. The objective is to create a reliable system capable of parsing multi-system clinical reports—including systemic symptoms, duration, and medical history—and providing structured medical analysis and departmental guidance. The system integrates advanced supervised fine-tuning (SFT) with a custom UI-to-Model protocol to ensure high-fidelity inference in real-world triage scenarios.
+
+## Methodology
+
+### Training
 
 ```python
 def load_model(self):
@@ -52,7 +62,11 @@ Final results can be seen in https://wandb.ai/finncao-kth/ID2223%20Lab2?nw=nwuse
 | lr_scheduler  | linear                 | cosine                 | linear           |
 | dataset       | mlabonne/FineTome-100k | mlabonne/FineTome-100k | tatsu-lab/alpaca |
 
-## GGUF
+The image below shows the loss during training for model-centric training. The two different colors represent training with num_epoch=3 but in two relay stages. As you can see, the loss shows a clear decreasing trend.
+
+![image-20260101202002353](E:\python_project\KTH_code\ID2223\Lab2\img\model-centric_loss.png)
+
+## GGUF attempts
 
 In our project, we attempted to export the fine-tuned model as GGUF format for deployment, but encountered several issues:
 
@@ -66,34 +80,41 @@ AttributeError: 'dict' object has no attribute 'model_type'
 
 After investigation, this may be related to the unsloth library's requirements for model format, causing GGUF compilation to fail.
 
-Currently, this project still uses the Hugging Face native format model for application development; the GGUF compilation part is not yet complete.
+Currently, this project still uses the Hugging Face native format model for application development; the GGUF compilation part is not yet completed.
+
+### Medical Data
+
+We added a new medical dataset to the model-centric approach for training, in order to improve the professionalism of the llama-3.2-3B model in medical questions.（https://huggingface.co/datasets/keivalya/MedQuad-MedicalQnADataset) The main data source is MedQuAD (Medical Question Answering Dataset), which aggregates thousands of high-quality medical question-answer pairs from trusted NIH (National Institutes of Health) resources.
+
+
+
+During training, we maintained the same parameter settings as model-centric.
 
 ## Application
 
-To quickly implement interactive model applications, we used the Gradio library to build the front-end interface.
+The system leverages Gradio as the core front-end framework to create a professional, reactive, and hardware-accelerated medical interface.
 
-Below is a key code example:
+The user interface is engineered to bridge the gap between casual conversation and structured clinical assessment, divided into two primary functional zones:
 
-```python
-with gr.Blocks() as demo:
-    gr.HTML(f"<style>{custom_css}</style>")
+#### **1. Multi-System Triage Sidebar (The "Expert" Input)**
 
-    gr.Markdown("# 🌿 Intelligent Medical Assistant\n### Welcome to the green-themed chat interface")
+Unlike standard chatbots, this system features a structured input panel that allows for high-precision data injection:
 
-    chatbot = gr.Chatbot(label="Dialog window", height=500)
+- **Symptom Checklists**: Categorized into **General, Respiratory, Cardiovascular, and Digestive** systems, ensuring comprehensive coverage of patient status.
+- **Clinical Context**: Includes a **Duration** selector and **Medical History** (e.g., Hypertension, Diabetes) to provide the model with essential risk-assessment variables.
+- **One-Click Injection**: The `Inject Symptoms` button automatically synthesizes these selections into a formatted `【Clinical Triage Report】`, triggering the model’s professional diagnostic mode.
 
-    with gr.Row():
-        msg = gr.Textbox(
-            placeholder="Enter your message...",
-            show_label=False,
-            scale=4,
-        )
-        submit = gr.Button("Send 📤", variant="primary", scale=1)
+#### **2. Intelligent Dialogue Window (The "Consultant" Output)**
 
-    with gr.Row():
-        clear = gr.Button("Clear conversation 🗑️")
-        retry = gr.Button("Regenerate 🔄")
+The main interaction area focuses on clarity and responsiveness:
 
-    gr.Markdown("---\n💡 Tip: Type a message and press Enter or click Send.")
-```
+- **Context-Aware Chat**: Powered by the fine-tuned Llama-3 model, it interprets the structured triage reports to provide department-specific recommendations.
+- **Quick Case Templates**: Features pre-configured templates (e.g., Flu, Migraine, Allergy) for rapid testing and demonstration of the system's differential diagnosis capabilities.
+- **Session Management**: Includes `Regenerate` and `Clear Conversation` tools to manage iterative medical inquiries and ensure privacy between sessions.
 
+#### **3. Visual Identity & Accessibility**
+
+- **Clinical Theme**: Uses a "Medical Green" gradient palette to reduce user anxiety and enhance professional credibility.
+- **High-Contrast UI**: Optimized CSS ensures that critical medical text and input fields remain legible and accessible for diverse user groups.
+
+![image-20260101202603943](E:\python_project\KTH_code\ID2223\Lab2\img\interface.png)
