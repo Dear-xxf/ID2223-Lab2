@@ -64,7 +64,7 @@ Final results can be seen in https://wandb.ai/finncao-kth/ID2223%20Lab2?nw=nwuse
 
 The image below shows the loss during training for model-centric training. The two different colors represent training with num_epoch=3 but in two relay stages. As you can see, the loss shows a clear decreasing trend.
 
-![image-20260101202002353](.\img\model-centric_loss.png)
+![image-20260101202002353](./img/model-centric_loss.png)
 
 ## GGUF attempts
 
@@ -117,4 +117,4 @@ The main interaction area focuses on clarity and responsiveness:
 - **Clinical Theme**: Uses a "Medical Green" gradient palette to reduce user anxiety and enhance professional credibility.
 - **High-Contrast UI**: Optimized CSS ensures that critical medical text and input fields remain legible and accessible for diverse user groups.
 
-![image-20260101202603943](.\img\interface.png)
+![image-20260101202603943](./img/interface.png)
